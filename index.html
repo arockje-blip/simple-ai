@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple AI Chat</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <div class="dot"></div>
+      <div>
+        <h1>Simple AI</h1>
+        <span>Fast responses with mode selection</span>
+      </div>
+    </div>
+
+    <div class="chat" id="chat"></div>
+
+    <div class="apikeybar">
+      <input id="apiKeyInput" type="password" placeholder="OpenRouter API key" autocomplete="off" />
+    </div>
+
+    <div class="inputbar">
+      <select id="modeSelect" aria-label="Response mode">
+        <option value="fast">Fast</option>
+        <option value="balanced" selected>Balanced</option>
+        <option value="deep">Deep</option>
+      </select>
+      <input id="userInput" type="text" placeholder="Type your message..." />
+      <button id="sendBtn" onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
