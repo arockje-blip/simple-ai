@@ -4,7 +4,9 @@ const sendBtn = document.getElementById('sendBtn');
 const modeEl = document.getElementById('modeSelect');
 const apiKeyEl = document.getElementById('apiKeyInput');
 
-const API_URL = 'https://openrouter.ai/api/v1/chat/completions';
+const apiUrlEl = document.getElementById('apiUrlInput');
+const DEFAULT_API_URL = 'https://openrouter.ai/api/v1/chat/completions';
+let API_URL = localStorage.getItem('apiUrl') || DEFAULT_API_URL;
 const OPENROUTER_TITLE = 'Simple AI Chat';
 const OPENROUTER_REFERER = window.location.origin || 'https://example.com';
 const DEFAULT_API_KEY = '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';
@@ -18,6 +20,21 @@ const MODE_SETTINGS = {
 let history = [];
 
 apiKeyEl.value = DEFAULT_API_KEY;
+if (apiUrlEl) {
+  apiUrlEl.value = localStorage.getItem('apiUrl') || '';
+  apiUrlEl.addEventListener('change', () => {
+    const v = (apiUrlEl.value || '').trim();
+    if (v) {
+      localStorage.setItem('apiUrl', v);
+      API_URL = v;
+      addMessage('Custom API URL saved.', 'ai');
+    } else {
+      localStorage.removeItem('apiUrl');
+      API_URL = DEFAULT_API_URL;
+      addMessage('Custom API URL cleared; using default.', 'ai');
+    }
+  });
+}
 
 function addMessage(text, sender, options = {}) {
   const wrapper = document.createElement('div');
